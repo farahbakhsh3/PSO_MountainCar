@@ -45,12 +45,13 @@ def Fit(p):
 
 def PSO():
     w = _w
-    p = particle()
     for _ in range(SwarmSize):
+        # Each swarm member must keep its own state.
+        p = particle()
         p.position = np.random.uniform(0, 1, dimensions)
         p.velocity = np.random.uniform(0, 1, dimensions)
         p.fitness = Fit(p.position)
-        p.bestposition = p.position
+        p.bestposition = p.position.copy()
         p.bestfitness = p.fitness
         if p.bestfitness > globalbest.bestfitness:
             globalbest.bestfitness = p.bestfitness
@@ -69,11 +70,11 @@ def PSO():
             pp.position = x
             pp.fitness = Fit(pp.position)
             if pp.fitness > pp.bestfitness:
-                pp.bestposition = pp.position
+                pp.bestposition = pp.position.copy()
                 pp.bestfitness = pp.fitness
                 if pp.bestfitness > globalbest.bestfitness:
                     globalbest.bestfitness = pp.bestfitness
-                    globalbest.bestposition = pp.bestposition
+                    globalbest.bestposition = pp.bestposition.copy()
         w = w * wDamp
         print(i, globalbest.bestfitness, globalbest.bestposition)
         if globalbest.bestfitness >=0.5:
